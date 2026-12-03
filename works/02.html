@@ -52,16 +52,17 @@
         <dl class="facts" data-reveal>
           <div>
             <dt>開発環境</dt>
-            <dd>Ruby / Ruby on Rails / Tailwind CSS / JavaScript / PostgreSQL / Render / AWS S3 / StableDiffusion / OpenAI(DALL-E3) / Google Apps Script / Twitter API / Tiny_URL / GitHub / GitHub Actions / Figma / draw.io / Cursor / Google Analytics</dd>
+            <dd>Ruby / Ruby on Rails / Tailwind CSS / JavaScript / Supabase(PostgreSQL) / Render / Supabase Storage / Azure OpenAI(GPT-Image 1.5) / Google Apps Script / Twitter API / Tiny_URL / GitHub / GitHub Actions / Figma / draw.io / Cursor / Google Analytics</dd>
           </div>
           <div>
+            <dt>サイト</dt>
+            <dd><a class="text-link" href="https://word-chain-image-generator.onrender.com/" target="_blank" rel="noopener">https://word-chain-image-generator.onrender.com/</a></dd>
             <dt>GitHub</dt>
             <dd><a class="text-link" href="https://github.com/tairanobuhiko/word_chain_image_generator" target="_blank" rel="noopener">https://github.com/tairanobuhiko/word_chain_image_generator</a></dd>
           </div>
           <div>
             <dt>概要</dt>
             <dd>制作時間　150時間</dd>
-            <dd><span class="status">現在サービス停止中</span></dd>
           </div>
         </dl>
       </section>
@@ -111,7 +112,8 @@
               <b>〈３〉</b>
               <p>
                 画像生成のリクエスト制限（429エラー）やサーバーエラー（500, 503）の対策として指数バックオフ方式（2秒〜32秒、最大5回）でリトライを行うロジックにしました。<br>
-                また、429エラーの場合は別の生成モデルのAPIへフォールバックする仕様とし、画像生成の安定性向上に努めました。
+                また、429エラーの場合は別の生成モデルのAPIへフォールバックする仕様とし、画像生成の安定性向上に努めました。<br>
+                ※当時はStable DiffusionとDALL-E 3の二本構成でした。現在はDALL-E 3をGPT-Image 1.5に置き換え、この1本で運用を再開しています。
               </p>
             </div>
           </div>
