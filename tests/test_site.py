@@ -29,7 +29,7 @@ VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "met
 # 転職活動用の情報や、やめた仕組みの名残り（大文字小文字を区別しない）
 FORBIDDEN = [
     "1986", "test@com", "test7890", "fuga", "4242424242424242",
-    "onrender.com", "jquery", "ofi.min.js", "qiita",
+    "jquery", "ofi.min.js", "qiita",
     "tairanobuhiko.github.io", "PdM",
 ]
 
@@ -62,7 +62,7 @@ INDEX_TEXT = [
     "RAG（検索拡張生成）", "生成 AI を使ったアプリ開発", "PoC 開発",
     "フロントエンド", "HTML", "CSS", "Tailwind CSS", "JavaScript", "TypeScript", "React", "Next.js", "React Native（Expo）",
     "バックエンド", "C#（ASP.NET Core Blazor）", "Python（FastAPI）", "Ruby（Ruby on Rails）",
-    "クラウド・データベース", "Azure", "AWS", "Cloudflare", "Vercel", "Render", "MySQL", "PostgreSQL",
+    "クラウド・データベース", "Azure", "AWS", "Cloudflare", "Vercel", "Render", "Supabase", "MySQL", "PostgreSQL",
     "ツール", "Git", "GitHub", "Slack", "Notion", "Figma",
     # WORKS
     "WORKS", "実績",
@@ -70,7 +70,7 @@ INDEX_TEXT = [
     "子どもが所属するミニバスケットボールチームの、練習の当番・欠席の連絡・試合の出欠をまとめた Web システムです。チームで実際に使っています。",
     "Cloudflare Workers / D1 / Hono / TypeScript / LINE ログイン / Web Push",
     "しりとり画像ジェネレーター", "ローマ字タイピングの習得を目的とした小学生向けアプリケーションです。",
-    "Ruby on Rails / Tailwind CSS / PostgreSQL / Stable Diffusion / OpenAI（DALL-E 3）", "詳細を見る",
+    "Ruby on Rails / Tailwind CSS / Supabase（PostgreSQL） / Azure OpenAI（GPT-Image 1.5）", "詳細を見る",
     "Plus One 社 コーポレートサイト",
     "住宅リフォーム会社 Plus One 社のコーポレートサイトです。構成の検討からデザイン、実装、公開、更新までを一人で担当しました。",
     "Next.js / TypeScript / MUI / Vercel", "サイトを見る",
@@ -97,7 +97,7 @@ SKILL_PILLS = [
     "RAG（検索拡張生成）", "生成 AI を使ったアプリ開発", "PoC 開発",
     "HTML", "CSS", "Tailwind CSS", "JavaScript", "TypeScript", "React", "Next.js", "React Native（Expo）",
     "C#（ASP.NET Core Blazor）", "Python（FastAPI）", "Ruby（Ruby on Rails）",
-    "Azure", "AWS", "Cloudflare", "Vercel", "Render", "MySQL", "PostgreSQL",
+    "Azure", "AWS", "Cloudflare", "Vercel", "Render", "Supabase", "MySQL", "PostgreSQL",
     "Git", "GitHub", "Slack", "Notion", "Figma",
 ]
 
@@ -152,8 +152,9 @@ TEAM_LINKS = [TEAM_REPO, "../#works"]
 DETAIL_TEXT = [
     "しりとり画像ジェネレーター", "Word Chain Image Generator",
     "開発環境",
-    "Ruby / Ruby on Rails / Tailwind CSS / JavaScript / PostgreSQL / Render / AWS S3 / StableDiffusion / OpenAI(DALL-E3) / Google Apps Script / Twitter API / Tiny_URL / GitHub / GitHub Actions / Figma / draw.io / Cursor / Google Analytics",
-    "制作時間", "150時間", "現在サービス停止中",
+    "Ruby / Ruby on Rails / Tailwind CSS / JavaScript / Supabase(PostgreSQL) / Render / Supabase Storage / Azure OpenAI(GPT-Image 1.5) / Google Apps Script / Twitter API / Tiny_URL / GitHub / GitHub Actions / Figma / draw.io / Cursor / Google Analytics",
+    "サイト", "https://word-chain-image-generator.onrender.com/",
+    "制作時間", "150時間",
     "OUTLINE", "アプリケーションの概要",
     "ローマ字タイピングの習得を目的とした小学生向けアプリケーションです。",
     "画像生成機能が興味・動機づけとなり、プロンプトとなるしりとりをタイピング形式で行うことで結果的にローマ字タイピングの習得につながります。",
@@ -169,6 +170,7 @@ DETAIL_TEXT = [
     "画像生成機能において適切な生成AIモデルを選択し、ネガティブプロンプトをあらかじめ制御することで不適切な画像を生成させない仕様としました。",
     "画像生成のリクエスト制限（429エラー）やサーバーエラー（500, 503）の対策として指数バックオフ方式（2秒〜32秒、最大5回）でリトライを行うロジックにしました。",
     "また、429エラーの場合は別の生成モデルのAPIへフォールバックする仕様とし、画像生成の安定性向上に努めました。",
+    "※当時はStable DiffusionとDALL-E 3の二本構成でした。現在はDALL-E 3をGPT-Image 1.5に置き換え、この1本で運用を再開しています。",
     "関連記事",
     "【個人開発】しりとり画像ジェネレーター【オリジナルアプリの完成】",
     "【WebMock＋RSpec】テストコードで外部APIを模倣する【余分なAPIコストを抑制】",
@@ -178,9 +180,11 @@ DETAIL_TEXT = [
 ]
 
 # 設計書 5.10: 詳細ページから外す欄
-DETAIL_REMOVED = ["今後実装したい", "動作テスト", "テスト用アカウント", "その他実績", "スコアリング機能"]
+DETAIL_REMOVED = ["今後実装したい", "動作テスト", "テスト用アカウント", "その他実績", "スコアリング機能",
+                  "現在サービス停止中", "AWS S3"]
 
 DETAIL_LINKS = [
+    "https://word-chain-image-generator.onrender.com/",
     "https://github.com/tairanobuhiko/word_chain_image_generator",
     ZENN + "a1ac635343870b",
     ZENN + "00a0e54fb43980",

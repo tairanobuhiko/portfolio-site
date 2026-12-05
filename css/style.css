@@ -432,6 +432,7 @@ img { max-width: 100%; }
 .facts dt::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
 .facts dd { font-size: 14px; line-height: 1.8; overflow-wrap: anywhere; }
 .facts dd + dd { margin-top: 10px; }
+.facts dd + dt { margin-top: 20px; }
 .status { display: inline-block; background: var(--accent); color: var(--ink); font-size: 13px; font-weight: 900; padding: 2px 14px; border-radius: 999px; }
 .text-link { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
