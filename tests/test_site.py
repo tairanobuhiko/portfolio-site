@@ -62,7 +62,7 @@ INDEX_TEXT = [
     "RAG（検索拡張生成）", "生成 AI を使ったアプリ開発", "PoC 開発",
     "フロントエンド", "HTML", "CSS", "Tailwind CSS", "JavaScript", "TypeScript", "React", "Next.js", "React Native（Expo）",
     "バックエンド", "C#（ASP.NET Core Blazor）", "Python（FastAPI）", "Ruby（Ruby on Rails）",
-    "クラウド・データベース", "Azure", "AWS", "Vercel", "Render", "MySQL", "PostgreSQL",
+    "クラウド・データベース", "Azure", "AWS", "Cloudflare", "Vercel", "Render", "MySQL", "PostgreSQL",
     "ツール", "Git", "GitHub", "Slack", "Notion", "Figma",
     # WORKS
     "WORKS", "実績",
@@ -97,7 +97,7 @@ SKILL_PILLS = [
     "RAG（検索拡張生成）", "生成 AI を使ったアプリ開発", "PoC 開発",
     "HTML", "CSS", "Tailwind CSS", "JavaScript", "TypeScript", "React", "Next.js", "React Native（Expo）",
     "C#（ASP.NET Core Blazor）", "Python（FastAPI）", "Ruby（Ruby on Rails）",
-    "Azure", "AWS", "Vercel", "Render", "MySQL", "PostgreSQL",
+    "Azure", "AWS", "Cloudflare", "Vercel", "Render", "MySQL", "PostgreSQL",
     "Git", "GitHub", "Slack", "Notion", "Figma",
 ]
 
