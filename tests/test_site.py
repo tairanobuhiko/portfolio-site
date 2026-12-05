@@ -17,7 +17,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 INDEX = "index.html"
 DETAIL = "works/02.html"
-PAGES = [INDEX, DETAIL]
+TEAM = "works/03.html"
+PAGES = [INDEX, DETAIL, TEAM]
 CSS = "css/style.css"
 JS = "js/script.js"
 SITE_URL = "https://tairanobuhiko.com/"
@@ -31,6 +32,9 @@ FORBIDDEN = [
     "jquery", "ofi.min.js", "qiita",
     "tairanobuhiko.github.io", "PdM",
 ]
+
+# チーム管理システムの実在のチーム名・地名・本番の URL（公開しない）
+TEAM_PRIVATE = ["大泉", "クローバーズ", "clover", "oizumi", "練馬", "光が丘", "workers.dev", "jimdo"]
 
 ZENN = "https://zenn.dev/no215/articles/"
 DESCRIPTION = "AI の研究・PoC 開発に取り組むエンジニア、平 伸彦（Taira Nobuhiko）のポートフォリオサイトです。"
@@ -58,10 +62,13 @@ INDEX_TEXT = [
     "RAG（検索拡張生成）", "生成 AI を使ったアプリ開発", "PoC 開発",
     "フロントエンド", "HTML", "CSS", "Tailwind CSS", "JavaScript", "TypeScript", "React", "Next.js", "React Native（Expo）",
     "バックエンド", "C#（ASP.NET Core Blazor）", "Python（FastAPI）", "Ruby（Ruby on Rails）",
-    "クラウド・データベース", "Azure", "AWS", "Vercel", "Render", "Supabase", "MySQL", "PostgreSQL",
+    "クラウド・データベース", "Azure", "AWS", "Cloudflare", "Vercel", "Render", "Supabase", "MySQL", "PostgreSQL",
     "ツール", "Git", "GitHub", "Slack", "Notion", "Figma",
     # WORKS
     "WORKS", "実績",
+    "ミニバス チーム管理システム",
+    "子どもが所属するミニバスケットボールチームの、練習の当番・欠席の連絡・試合の出欠をまとめた Web システムです。チームで実際に使っています。",
+    "Cloudflare Workers / D1 / Hono / TypeScript / LINE ログイン / Web Push",
     "しりとり画像ジェネレーター", "ローマ字タイピングの習得を目的とした小学生向けアプリケーションです。",
     "Ruby on Rails / Tailwind CSS / Supabase（PostgreSQL） / Azure OpenAI（GPT-Image 1.5）", "詳細を見る",
     "Plus One 社 コーポレートサイト",
@@ -90,7 +97,7 @@ SKILL_PILLS = [
     "RAG（検索拡張生成）", "生成 AI を使ったアプリ開発", "PoC 開発",
     "HTML", "CSS", "Tailwind CSS", "JavaScript", "TypeScript", "React", "Next.js", "React Native（Expo）",
     "C#（ASP.NET Core Blazor）", "Python（FastAPI）", "Ruby（Ruby on Rails）",
-    "Azure", "AWS", "Vercel", "Render", "Supabase", "MySQL", "PostgreSQL",
+    "Azure", "AWS", "Cloudflare", "Vercel", "Render", "Supabase", "MySQL", "PostgreSQL",
     "Git", "GitHub", "Slack", "Notion", "Figma",
 ]
 
@@ -111,7 +118,35 @@ INDEX_LINKS = [
     ZENN + "331bc656b6d79d",
     ZENN + "ff4f1670c080e4",
     "mailto:no.215.tyler@gmail.com",
+    "works/03.html",
 ]
+
+# 実績の並び。先頭がチーム管理システムで、通し番号は 01 から順に振る
+WORKS_ORDER = [
+    "works/03.html",
+    "works/02.html",
+    "https://plusone-kk.vercel.app",
+    "https://github.com/tairanobuhiko/outi-de-beat",
+    "https://github.com/tairanobuhiko/Tetris",
+]
+
+TEAM_REPO = "https://github.com/tairanobuhiko/minibasket-team-manager"
+
+# チーム管理システムの詳細ページに載せる文言
+TEAM_TEXT = [
+    "Works 01", "ミニバス チーム管理システム", "Mini Basketball Team Manager",
+    "開発環境", "TypeScript / Hono / Cloudflare Workers / Cloudflare D1 / Cloudflare Queues / LINE ログイン / Web Push / Vitest / Python / GitHub",
+    "2026年11月〜", "チームで運用中", "チーム名・地名は架空のものに置き換えて公開しています",
+    "OUTLINE", "アプリケーションの概要",
+    "開発に至った経緯",
+    "主な機能",
+    "設計", "Cloudflare Workers", "D1", "Queues", "Cron",
+    "開発で工夫したこと",
+    "無料の範囲だけで動かす", "世話人が数えなくても分かる", "Excel の当番表を貼り付けるだけで登録", "通知の暗号化を自前で実装", "個人情報を持ちすぎない", "テストと手順書",
+    "WORKS へ戻る",
+]
+
+TEAM_LINKS = [TEAM_REPO, "../#works"]
 
 # 設計書 5.10: 詳細ページに載せる文言（本文は作り直す前のページの文そのまま）
 DETAIL_TEXT = [
@@ -166,6 +201,11 @@ ALT_TEXTS = {
         "しりとり画像ジェネレーターの画面（スマホ表示）",
         "DALL-E 3 のロゴ",
         "Stable Diffusion のロゴ",
+    ],
+    TEAM: [
+        "ホーム、試合の集計、練習の画面（スマホ表示）",
+        "ホームの画面（スマホ表示）",
+        "試合の集計の画面。回答の数、車の空き席、未回答の家庭への催促文が並ぶ",
     ],
 }
 
@@ -373,6 +413,13 @@ class TestForbidden(unittest.TestCase):
                 with self.subTest(file=rel, word=word):
                     self.assertNotIn(word.lower(), text)
 
+    def test_team_private_names_absent(self):
+        for rel in PAGES + [CSS, JS, "README.md"]:
+            text = read(rel).lower()
+            for word in TEAM_PRIVATE:
+                with self.subTest(file=rel, word=word):
+                    self.assertNotIn(word.lower(), text)
+
 
 class TestCopy(unittest.TestCase):
     def assert_text(self, rel, phrases):
@@ -410,6 +457,22 @@ class TestCopy(unittest.TestCase):
     def test_detail_links(self):
         self.assert_links(DETAIL, DETAIL_LINKS)
 
+    def test_works_order(self):
+        works = [a for a in parse(INDEX).attrs_of("a") if "work" in a.get("class", "").split()]
+        self.assertEqual([a.get("href") for a in works], WORKS_ORDER)
+        self.assertIn("work--first", works[0].get("class", "").split())
+        numbers = re.findall(r'<span class="work__no">(\d+)</span>', read(INDEX))
+        self.assertEqual(numbers, [f"{i:02d}" for i in range(1, len(WORKS_ORDER) + 1)])
+
+    def test_detail_kicker_follows_order(self):
+        self.assertIn(squash("Works 02"), page_text(DETAIL))
+
+    def test_team_text(self):
+        self.assert_text(TEAM, TEAM_TEXT)
+
+    def test_team_links(self):
+        self.assert_links(TEAM, TEAM_LINKS)
+
 
 class TestMeta(unittest.TestCase):
     def test_lang_ja(self):
@@ -435,6 +498,9 @@ class TestMeta(unittest.TestCase):
 
     def test_detail_title(self):
         self.assertEqual(parse(DETAIL).title.strip(), "しりとり画像ジェネレーター（Word Chain Image Generator）")
+
+    def test_team_title(self):
+        self.assertEqual(parse(TEAM).title.strip(), "ミニバス チーム管理システム（Mini Basketball Team Manager）")
 
     def test_og_image_size(self):
         data = (ROOT / "images/og-image.png").read_bytes()[:24]
