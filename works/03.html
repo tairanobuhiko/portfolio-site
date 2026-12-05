@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <title>ミニバス チーム管理システム（Mini Basketball Team Manager）</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@500;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+    <link rel="stylesheet" href="../css/style.css">
+    <!-- JavaScript が動くときだけ、スクロールで現れる動きを有効にする -->
+    <script>document.documentElement.classList.add('js');</script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LES68TYGT9"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-LES68TYGT9');
+    </script>
+  </head>
+  <body>
+    <div class="progress" id="progress"></div>
+
+    <header class="header">
+      <div class="wrap header__inner">
+        <a class="logo" href="../">TAIRA NOBUHIKO</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開く"><span></span><span></span></button>
+        <nav class="nav" id="site-nav">
+          <ul>
+            <li><a href="../#about">About</a></li>
+            <li><a href="../#skills">Skills</a></li>
+            <li><a href="../#works">Works</a></li>
+            <li><a href="../#writing">Writing</a></li>
+            <li><a href="../#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="detail">
+      <!-- 題と画面の画像（画面の名前や地名は架空のもの） -->
+      <section class="detail-hero wrap">
+        <p class="kicker fade">Works 01</p>
+        <h1 class="detail-title fade" style="--d:1">ミニバス チーム管理システム</h1>
+        <p class="detail-sub display fade" style="--d:2">Mini Basketball Team Manager</p>
+        <div class="shot shot--pc fade" style="--d:3"><img src="../images/work/03/app-pc.jpg" alt="ホーム、試合の集計、練習の画面（スマホ表示）" width="1600" height="846" loading="lazy"></div>
+        <div class="shot shot--sp fade" style="--d:3"><img src="../images/work/03/app-sp.jpg" alt="ホームの画面（スマホ表示）" width="600" height="1298" loading="lazy"></div>
+
+        <dl class="facts" data-reveal>
+          <div>
+            <dt>開発環境</dt>
+            <dd>TypeScript / Hono / Cloudflare Workers / Cloudflare D1 / Cloudflare Queues / LINE ログイン / Web Push / Vitest / Python / GitHub</dd>
+          </div>
+          <div>
+            <dt>GitHub</dt>
+            <dd><a class="text-link" href="https://github.com/tairanobuhiko/minibasket-team-manager" target="_blank" rel="noopener">https://github.com/tairanobuhiko/minibasket-team-manager</a></dd>
+            <dd>チーム名・地名は架空のものに置き換えて公開しています</dd>
+          </div>
+          <div>
+            <dt>概要</dt>
+            <dd>開発期間　2026年11月〜</dd>
+            <dd><span class="status">チームで運用中</span></dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- アプリケーションの概要 -->
+      <section class="sec wrap">
+        <div class="sec-head" data-reveal><h2 class="display">OUTLINE</h2><span>アプリケーションの概要</span></div>
+        <div class="prose" data-reveal>
+          <p>子どもが所属するミニバスケットボールチームの、保護者と世話人（チームの運営を受け持つ保護者）のための Web システムです。</p>
+          <p>練習の当番表、欠席・遅刻・早退の連絡、試合の出欠と引率・車出しの回答、お知らせ、連絡先名簿を、スマホひとつで扱えます。</p>
+          <p>LINE のアカウントでログインし、世話人から招待された家庭だけが使えます。スマホのホーム画面に追加すると、アプリのように開けて、通知も受け取れます。</p>
+        </div>
+      </section>
+
+      <!-- 開発に至った経緯 -->
+      <section class="sec wrap">
+        <div class="sec-head sec-head--jp" data-reveal><h2>開発に至った経緯</h2></div>
+        <div class="prose" data-reveal>
+          <p>チームの連絡は、LINE のグループと、Excel で作った当番表で回していました。</p>
+          <p>試合の出欠や引率・車出しの確認も LINE のメッセージで集めていたため、世話人が返信を数えて表にまとめ、まだ答えていない家庭に声をかける必要がありました。会話の中に大事な連絡が流れてしまい、あとから探しにくいことも困りごとでした。</p>
+        </div>
+        <p class="pull" data-reveal><span class="mark">決まった形の連絡は仕組みに任せて<br>世話人が数えなくても分かるようにしたい。</span></p>
+        <div class="prose" data-reveal>
+          <p>そこで、会話や写真の共有は今までどおり LINE に残し、欠席の連絡や試合の出欠のような決まった形のやりとりだけを、このシステムに移すことにしました。チームのお金をかけずに続けられるよう、無料の範囲で動かすことも最初に決めました。</p>
+        </div>
+      </section>
+
+      <!-- 主な機能 -->
+      <section class="sec wrap">
+        <div class="sec-head sec-head--jp" data-reveal><h2>主な機能</h2></div>
+        <ul class="features" data-reveal>
+          <li><b>練習の当番表</b><p>Excel の当番表を貼り付けて登録。当番の交代や交換も画面ででき、記録が残ります。</p></li>
+          <li><b>欠席・遅刻・早退の連絡</b><p>子どもごとに連絡。毎週休む曜日を決めておくと、その曜日の練習は自動で欠席になります。</p></li>
+          <li><b>試合の出欠</b><p>出欠、引率、車出しの回答を集計。未回答の家庭への催促文をコピーでき、締め切り前には通知でリマインドします。</p></li>
+          <li><b>お知らせ</b><p>だれでも投稿でき、画像も載せられます。未読の印、既読の状況、お気に入り、下書きと予約投稿つき。</p></li>
+          <li><b>連絡先名簿・試合動画</b><p>家庭ごとの子どもの名前と保護者の LINE の表示名、YouTube の限定公開の動画の一覧。</p></li>
+          <li><b>プッシュ通知</b><p>お知らせの公開、当番の交代、回答の締め切り前に、スマホへ通知。ホーム画面のアイコンに未読の数が出ます。</p></li>
+        </ul>
+      </section>
+
+      <!-- 設計 -->
+      <section class="sec wrap">
+        <div class="sec-head sec-head--jp" data-reveal><h2>設計</h2></div>
+        <div class="arch" data-reveal>
+          <div class="arch__row">
+            <div class="arch__box"><b>保護者・世話人のスマホ</b><p>ホーム画面に追加して使う Web アプリ</p></div>
+            <div class="arch__box"><b>LINE ログイン</b><p>招待された家庭だけが入れる</p></div>
+          </div>
+          <p class="arch__arrow" aria-hidden="true">↓↑</p>
+          <div class="arch__box arch__box--main"><b>Cloudflare Workers</b><p>Hono と TypeScript で、画面もデータの処理もここで作る</p></div>
+          <p class="arch__arrow" aria-hidden="true">↓↑</p>
+          <div class="arch__row arch__row--3">
+            <div class="arch__box"><b>D1</b><p>家庭、予定、回答、画像を保存する SQLite のデータベース</p></div>
+            <div class="arch__box"><b>Queues</b><p>通知を宛先ごとに分けて、Web Push で送る</p></div>
+            <div class="arch__box"><b>Cron</b><p>15 分ごとに締め切り前のリマインド、毎日 3 時に古いデータの削除</p></div>
+          </div>
+        </div>
+        <div class="prose" data-reveal>
+          <p>画面はサーバーで HTML を組み立てて返す形にし、スマホ側で動く JavaScript は通知や画像の縮小など必要なところだけにしました。サーバーは Cloudflare Workers の 1 つだけで、データベースも同じ Cloudflare の D1 にまとめています。</p>
+        </div>
+      </section>
+
+      <!-- 開発で工夫したこと -->
+      <section class="sec wrap">
+        <div class="sec-head sec-head--jp" data-reveal><h2>開発で工夫したこと</h2></div>
+        <div class="points">
+          <div class="points__imgs" data-reveal>
+            <img src="../images/work/03/summary.jpg" alt="試合の集計の画面。回答の数、車の空き席、未回答の家庭への催促文が並ぶ" width="600" height="1684" loading="lazy">
+          </div>
+          <div>
+            <div class="point" data-reveal>
+              <b>〈１〉</b>
+              <p><strong>無料の範囲だけで動かす</strong><br>Cloudflare の無料プランは、1 回の処理で外へ送れるリクエストが 50 件まで、定期実行はアカウント全体で 5 つまでです。プッシュ通知は Queues で宛先ごとに分けて送り、定期実行は 2 つにまとめました。ロゴなどの画像は Worker を通さずに配信しています。</p>
+            </div>
+            <div class="point" data-reveal>
+              <b>〈２〉</b>
+              <p><strong>世話人が数えなくても分かる</strong><br>試合ごとに ○△× の数、引率の人数、車の空き席を集計し、「車の席は足りています」のように結論まで出します。未回答の家庭の名前が入った催促文はボタンひとつでコピーでき、締め切りのおよそ 10・8・4・1 時間前には未回答の家庭にだけ通知を送ります（夜中は送りません）。</p>
+            </div>
+            <div class="point" data-reveal>
+              <b>〈３〉</b>
+              <p><strong>Excel の当番表を貼り付けるだけで登録</strong><br>当番表を作る係の人が今までどおり Excel で作り、その表をコピーして貼り付けるだけで、1 か月分の練習と当番を登録できます。家庭の名前が見つからない行などは、行ごとに理由を出して知らせます。</p>
+            </div>
+            <div class="point" data-reveal>
+              <b>〈４〉</b>
+              <p><strong>通知の暗号化を自前で実装</strong><br>Web Push の中身の暗号化（RFC 8291）と送り主の署名（RFC 8292、VAPID）を、外部のライブラリを使わず、Workers で使える Web Crypto だけで書きました。通知を押すと、そのお知らせや練習の画面が開きます。</p>
+            </div>
+            <div class="point" data-reveal>
+              <b>〈５〉</b>
+              <p><strong>個人情報を持ちすぎない</strong><br>招待リンクは 14 日で切れ、保存するのはハッシュ値だけです。卒団した子どもの情報は翌年度の 4 月末に、終わった練習や試合は 1 年で自動で消えます。何を受け取り、だれが見られ、いつ消えるのかを、保護者向けの資料にまとめて配りました。</p>
+            </div>
+            <div class="point" data-reveal>
+              <b>〈６〉</b>
+              <p><strong>テストと手順書</strong><br>自動テストは 600 件以上あり、Cloudflare の実行環境の上で、データベースまで含めて動かしています。世話人向けと保護者向けの手順書は Markdown で書き、版の番号入りの PDF を自動で作って、システムの中から開けるようにしました。</p>
+            </div>
+          </div>
+        </div>
+        <p class="back" data-reveal><a class="btn" href="../#works">← WORKS へ戻る</a></p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap"><span>&copy; Taira Nobuhiko.</span><a href="#top">Back to top ↑</a></div>
+    </footer>
+
+    <!-- 読み込めなかったときは、隠していた欄をすべて表示する -->
+    <script src="../js/script.js" onerror="document.documentElement.classList.remove('js')"></script>
+  </body>
+</html>

@@ -450,6 +450,22 @@ img { max-width: 100%; }
 .related { max-width: 46em; }
 .back { margin-top: 56px; }
 
+/* 主な機能の一覧 */
+.features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.features li { border: var(--line); border-radius: 12px; padding: 18px 20px; }
+.features b { display: block; font-size: 16px; font-weight: 900; margin-bottom: 6px; }
+.features p { font-size: 14px; line-height: 1.8; }
+
+/* 設計の図（箱を並べ、狭い画面では縦に積む） */
+.arch { margin-bottom: 32px; }
+.arch__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.arch__row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.arch__box { border: var(--line); border-radius: 12px; padding: 16px 18px; background: #fff; }
+.arch__box--main { border-width: 3px; border-color: var(--accent); }
+.arch__box b { display: block; font-size: 16px; font-weight: 900; margin-bottom: 4px; }
+.arch__box p { font-size: 13px; line-height: 1.7; color: var(--muted); }
+.arch__arrow { text-align: center; font-size: 20px; font-weight: 900; line-height: 1; padding: 10px 0; }
+
 /* =====================
 
   マウスを乗せたときの反応（マウスがある端末だけ）
@@ -558,6 +574,7 @@ img { max-width: 100%; }
   .pull br { display: none; }
   .points { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .point { grid-template-columns: 52px minmax(0, 1fr); }
+  .features, .arch__row, .arch__row--3 { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* =====================
