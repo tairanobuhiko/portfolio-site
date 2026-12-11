@@ -439,6 +439,11 @@ img { max-width: 100%; }
 .sec-head--jp h2 { font-size: clamp(24px, 3.6vw, 40px); font-weight: 900; line-height: 1.3; }
 .prose { max-width: 46em; }
 .prose p + p { margin-top: 1.3em; }
+
+/* 概要とプレイ動画を横に並べる */
+.outline { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 56px; align-items: center; }
+.demo video { display: block; width: 100%; height: auto; border: var(--line); border-radius: 14px; box-shadow: 8px 8px 0 var(--accent); background: var(--paper); }
+.demo figcaption { margin-top: 16px; font-size: 13px; font-weight: 700; color: var(--muted); }
 .pull { margin: 48px auto; text-align: center; font-size: clamp(18px, 2.6vw, 26px); font-weight: 900; line-height: 1.9; }
 
 .points { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 48px; align-items: start; }
@@ -573,6 +578,8 @@ img { max-width: 100%; }
   .facts > div + div { border-left: 0; border-top: var(--line); }
   .pull { margin: 36px auto; text-align: left; }
   .pull br { display: none; }
+  .outline { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .demo video { box-shadow: 6px 6px 0 var(--accent); }
   .points { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .point { grid-template-columns: 52px minmax(0, 1fr); }
   .features, .arch__row, .arch__row--3 { grid-template-columns: minmax(0, 1fr); }

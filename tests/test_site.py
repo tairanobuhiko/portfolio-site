@@ -301,7 +301,7 @@ def page_refs(rel):
     """ページがファイルを指している属性の値を集める。"""
     refs = []
     for _tag, attrs in parse(rel).tags:
-        for name in ("href", "src", "data-peek-img"):
+        for name in ("href", "src", "poster", "data-peek-img"):
             if attrs.get(name):
                 refs.append(attrs[name])
         if attrs.get("srcset"):
@@ -563,6 +563,22 @@ class TestImages(unittest.TestCase):
             for expected in ALT_TEXTS[rel]:
                 with self.subTest(page=rel, alt=expected):
                     self.assertIn(expected, alts)
+
+    def test_detail_demo_video(self):
+        """プレイ動画は PC・スマホの両方で同じものを出す。音なしで自動再生し、繰り返す。"""
+        videos = parse(DETAIL).attrs_of("video")
+        self.assertEqual(len(videos), 1)
+        video = videos[0]
+        self.assertEqual(video.get("src"), "../images/work/02/play.mp4")
+        self.assertEqual(video.get("poster"), "../images/work/02/play-poster.jpg")
+        for name in ("autoplay", "muted", "loop", "playsinline", "aria-label", "width", "height"):
+            with self.subTest(attr=name):
+                self.assertIn(name, video)
+        # 幅で出し分ける枠（.shot--pc / .shot--sp）の中に入れない
+        html = read(DETAIL)
+        demo = html[html.index('<figure class="demo"'):html.index("</figure>")]
+        self.assertNotIn("shot--", demo)
+        self.assertIn("<figcaption>", demo)
 
 
 class TestMotion(unittest.TestCase):
