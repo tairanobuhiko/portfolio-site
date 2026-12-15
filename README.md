@@ -20,6 +20,8 @@ https://tairanobuhiko.com/
 | `CNAME` | 独自ドメインの設定。**消したり書き換えたりしないでください**（サイトが独自ドメインで開けなくなります） |
 | `_config.yml` | サイトの URL から見えないようにするフォルダの指定 |
 | `tests/` | サイトの検査 |
+| `scripts/update_zenn.py` | Zenn の新しい記事を `index.html` に書き込むスクリプト |
+| `.github/workflows/zenn.yml` | 上のスクリプトを毎日動かす設定（GitHub Actions） |
 | `docs/` | 設計書と実装計画 |
 
 ビルドの作業はありません。ファイルを直せば、それがそのままサイトになります。
@@ -43,7 +45,14 @@ https://tairanobuhiko.com/
 
 ## Zenn の記事を足す・入れ替える
 
-記事の一覧は `index.html` に手で書いてあります。自動では増えません。
+「NEW」の下の新しい記事 4 件は、毎日 日本時間 9:23 ごろに自動で入れ替わります。手で直す必要はありません。
+
+- しくみ: GitHub Actions（`.github/workflows/zenn.yml`）が `scripts/update_zenn.py` を動かします。Zenn の RSS（https://zenn.dev/no215/feed ）を読み、`index.html` の `<!-- ZENN:START -->` と `<!-- ZENN:END -->` の間を書き換えて、github-actions[bot] の名前で `main` にコミットします。
+- すぐに入れ替えたいとき: GitHub のリポジトリの画面で「Actions」タブを開き、左の一覧から「Zenn の新しい記事を更新」を選び、右の「Run workflow」ボタンを押し、出てきた緑の「Run workflow」ボタンを押します。
+- bot が `main` にコミットするので、手元で作業を始める前に `git pull` を実行してください。
+- `<!-- ZENN:START -->` と `<!-- ZENN:END -->` の行は消さないでください。消すと自動の入れ替えが止まります。
+
+「POPULAR」の下のよく読まれた記事は、`index.html` に手で書いてあります。足したり入れ替えたりするときは、次の手順で直します。
 
 1. `index.html` をエディタ（VS Code など）で開きます。
 2. `Command + F` で `WRITING:`（最後にコロン）を検索します。`<!-- WRITING:` で始まる行が見つかります。
@@ -114,7 +123,7 @@ https://tairanobuhiko.com/
 
 4. 最後の行に `OK` と出れば問題ありません。`FAILED` と出たときは、その上に「どのファイルの何がいけないか」が書かれています。
 
-記事や実績を入れ替えたときは、検査の中の文言の一覧（`tests/test_site.py` の `INDEX_TEXT` と `INDEX_LINKS`）も同じように直してください。直さないと、外した記事が「載っていない」と報告されます。
+POPULAR の記事や実績を入れ替えたときは、検査の中の文言の一覧（`tests/test_site.py` の `INDEX_TEXT` と `INDEX_LINKS`）も同じように直してください。直さないと、外した記事が「載っていない」と報告されます。
 
 ## 公開のしかた
 

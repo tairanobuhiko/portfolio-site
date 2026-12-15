@@ -79,10 +79,7 @@ INDEX_TEXT = [
     "React Native / Expo / TypeScript",
     # WRITING
     "WRITING", "Zenn の記事", "新しい記事", "よく読まれた記事",
-    "2026.11.10", "楽天モバイル「あんしんコントロール」の見守り通知を、GAS を使って LINE 通知化",
-    "2026.11.09", "アプリのインストールが制限された 業務PC（Windows） で、Markdown の表をターミナルで見やすくする",
-    "2026.11.08", "サブスク利用でも API 換算コストを把握したい",
-    "2026.11.07", "iTerm2のタブ色をgitブランチごとに自動で変える",
+    # NEW の記事は毎日自動で入れ替わるので、文言ではなく test_new_posts で形を確かめる
     "2024.08.17", "【Vercel / Next.js】環境変数設定の注意点アレコレ",
     "2024.07.06", "ポートフォリオサイトの公開と公開手順【GitHub Pages】",
     "2024.03.15", "Renderで無料デプロイしたアプリをキープアライブする方法",
@@ -110,10 +107,6 @@ INDEX_LINKS = [
     "https://plusone-kk.vercel.app",
     "https://github.com/tairanobuhiko/outi-de-beat",
     "https://github.com/tairanobuhiko/Tetris",
-    ZENN + "anshin-control-line-notify",
-    ZENN + "terminal-markdown-table-uv-rich",
-    ZENN + "claude-code-api-cost-log",
-    ZENN + "iterm2-tab-color-by-git-branch",
     ZENN + "d0585982ba1116",
     ZENN + "331bc656b6d79d",
     ZENN + "ff4f1670c080e4",
@@ -444,6 +437,17 @@ class TestCopy(unittest.TestCase):
 
     def test_index_links(self):
         self.assert_links(INDEX, INDEX_LINKS)
+
+    def test_new_posts(self):
+        # scripts/update_zenn.py が書き換える目印の間に、Zenn の記事が 4 件ある
+        block = re.search(r"<!-- ZENN:START -->(.*?)<!-- ZENN:END -->", read(INDEX), re.S)
+        self.assertIsNotNone(block, "index.html に ZENN:START と ZENN:END の目印がない")
+        posts = re.findall(
+            r'<a class="post" href="' + re.escape(ZENN) + r'[^"]+" target="_blank" rel="noopener">'
+            r'<div><time datetime="(\d{4})-(\d{2})-(\d{2})">\1\.\2\.\3</time><b>[^<]+</b></div><i>↗</i></a>',
+            block.group(1),
+        )
+        self.assertEqual(len(posts), 4)
 
     def test_detail_text(self):
         self.assert_text(DETAIL, DETAIL_TEXT)

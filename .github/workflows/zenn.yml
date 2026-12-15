@@ -1,0 +1,49 @@
+name: Zenn の新しい記事を更新
+
+on:
+  schedule:
+    # 毎日 日本時間 9:23（UTC 0:23）。毎時 0 分は混んで遅れやすいので避ける
+    - cron: "23 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: zenn-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: index.html の新しい記事を書き換える
+        run: python3 scripts/update_zenn.py
+
+      - name: 書き換えたあとのサイトを検査する
+        run: python3 -m unittest discover -s tests -v
+
+      - name: 変更があればコミットしてプッシュする
+        id: push
+        run: |
+          if git diff --quiet -- index.html; then
+            echo "変更なし"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Zenn の新しい記事を更新"
+          git push
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      # bot（GITHUB_TOKEN）のプッシュでは公開が始まらないことがあるので、公開を頼む
+      - name: GitHub Pages の公開を頼む
+        if: steps.push.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
