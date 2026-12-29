@@ -18,7 +18,8 @@ ROOT = Path(__file__).resolve().parent.parent
 INDEX = "index.html"
 DETAIL = "works/02.html"
 TEAM = "works/03.html"
-PAGES = [INDEX, DETAIL, TEAM]
+BEAT = "works/04.html"
+PAGES = [INDEX, DETAIL, TEAM, BEAT]
 CSS = "css/style.css"
 JS = "js/script.js"
 SITE_URL = "https://tairanobuhiko.com/"
@@ -108,7 +109,7 @@ INDEX_LINKS = [
     "https://x.com/tairanobuhiko",
     "works/02.html",
     "https://plusone-kk.vercel.app",
-    "https://github.com/tairanobuhiko/outi-de-beat",
+    "works/04.html",
     "https://github.com/tairanobuhiko/Tetris",
     ZENN + "anshin-control-line-notify",
     ZENN + "terminal-markdown-table-uv-rich",
@@ -126,9 +127,12 @@ WORKS_ORDER = [
     "works/03.html",
     "works/02.html",
     "https://plusone-kk.vercel.app",
-    "https://github.com/tairanobuhiko/outi-de-beat",
+    "works/04.html",
     "https://github.com/tairanobuhiko/Tetris",
 ]
+
+# おうちでBEAT のリポジトリは非公開にしたので、どのページからもリンクしない
+PRIVATE_REPO = "github.com/tairanobuhiko/outi-de-beat"
 
 TEAM_REPO = "https://github.com/tairanobuhiko/minibasket-team-manager"
 
@@ -147,6 +151,25 @@ TEAM_TEXT = [
 ]
 
 TEAM_LINKS = [TEAM_REPO, "../#works"]
+
+# おうちでBEAT の詳細ページに載せる文言
+BEAT_TEXT = [
+    "Works 04", "おうちでBEAT", "Home Rhythm Game",
+    "開発環境", "React Native / Expo / TypeScript / expo-audio / React Navigation / Reanimated / AsyncStorage / Jest / Node.js / ffmpeg / GitHub",
+    "ソースコード", "非公開", "家族で遊ぶ趣味のアプリなので、公開していません",
+    "2025年9月〜",
+    "OUTLINE", "アプリケーションの概要",
+    "子どもたちの好きな曲で遊べる、iPhone 向けのリズムゲームです。",
+    "開発に至った経緯",
+    "子どもたちが「自分の好きな曲でリズムゲームがしたい」と言い出したのがきっかけです。",
+    "主な機能",
+    "開発で工夫したこと",
+    "曲の再生位置に合わせてノーツを動かす", "叩いた記録から譜面を作る",
+    "ファイルを置くだけで楽曲一覧ができる", "キャリブレーションは判定にだけ足す",
+    "WORKS へ戻る",
+]
+
+BEAT_LINKS = ["../#works"]
 
 # 設計書 5.10: 詳細ページに載せる文言（本文は作り直す前のページの文そのまま）
 DETAIL_TEXT = [
@@ -206,6 +229,11 @@ ALT_TEXTS = {
         "ホーム、試合の集計、練習の画面（スマホ表示）",
         "ホームの画面（スマホ表示）",
         "試合の集計の画面。回答の数、車の空き席、未回答の家庭への催促文が並ぶ",
+    ],
+    BEAT: [
+        "タイトル、楽曲選択、プレイの画面（スマホ表示）",
+        "プレイの画面（スマホ表示）",
+        "叩いた記録をとる画面。曲に合わせて画面のどこでも叩き、叩いた回数が出る",
     ],
 }
 
@@ -398,7 +426,9 @@ class TestLinks(unittest.TestCase):
     def test_blank_links_have_noopener(self):
         for rel in PAGES:
             external = [a for a in parse(rel).attrs_of("a") if a.get("href", "").startswith("http")]
-            self.assertTrue(external, f"{rel} に外部リンクがない")
+            # おうちでBEAT はリポジトリを非公開にしたので、外部リンクがない
+            if rel != BEAT:
+                self.assertTrue(external, f"{rel} に外部リンクがない")
             for attrs in external:
                 with self.subTest(page=rel, href=attrs["href"]):
                     self.assertEqual(attrs.get("target"), "_blank", "外部リンクは別タブで開く")
@@ -473,6 +503,18 @@ class TestCopy(unittest.TestCase):
     def test_team_links(self):
         self.assert_links(TEAM, TEAM_LINKS)
 
+    def test_beat_text(self):
+        self.assert_text(BEAT, BEAT_TEXT)
+
+    def test_beat_links(self):
+        self.assert_links(BEAT, BEAT_LINKS)
+
+    def test_private_repo_not_linked(self):
+        for rel in PAGES:
+            for a in parse(rel).attrs_of("a"):
+                with self.subTest(page=rel, href=a.get("href", "")):
+                    self.assertNotIn(PRIVATE_REPO, a.get("href", ""))
+
 
 class TestMeta(unittest.TestCase):
     def test_lang_ja(self):
@@ -501,6 +543,9 @@ class TestMeta(unittest.TestCase):
 
     def test_team_title(self):
         self.assertEqual(parse(TEAM).title.strip(), "ミニバス チーム管理システム（Mini Basketball Team Manager）")
+
+    def test_beat_title(self):
+        self.assertEqual(parse(BEAT).title.strip(), "おうちでBEAT（Home Rhythm Game）")
 
     def test_og_image_size(self):
         data = (ROOT / "images/og-image.png").read_bytes()[:24]
@@ -579,6 +624,38 @@ class TestImages(unittest.TestCase):
         demo = html[html.index('<figure class="demo"'):html.index("</figure>")]
         self.assertNotIn("shot--", demo)
         self.assertIn("<figcaption>", demo)
+
+    def test_beat_demo_video(self):
+        """おうちでBEAT のプレイ動画は縦長なので、幅に上限のある枠（demo--sp）に入れる。"""
+        videos = parse(BEAT).attrs_of("video")
+        self.assertEqual(len(videos), 1)
+        video = videos[0]
+        self.assertEqual(video.get("src"), "../images/work/04/play.mp4")
+        self.assertEqual(video.get("poster"), "../images/work/04/app-sp.jpg")
+        for name in ("autoplay", "muted", "loop", "playsinline", "aria-label", "width", "height"):
+            with self.subTest(attr=name):
+                self.assertIn(name, video)
+        figures = [a for a in parse(BEAT).attrs_of("figure") if "demo" in a.get("class", "").split()]
+        self.assertEqual(len(figures), 1)
+        self.assertIn("demo--sp", figures[0].get("class", "").split())
+        self.assertIn(".demo--sp", read(CSS))
+        html = read(BEAT)
+        self.assertIn("<figcaption>", html[html.index('<figure class="demo'):html.index("</figure>")])
+
+    def test_videos_have_no_audio(self):
+        """サイトのリポジトリは公開なので、動画に音（音声トラック）を入れない。
+
+        mp4 の hdlr の箱の handler_type が soun なら音声トラック、vide なら映像トラック。
+        """
+        videos = list((ROOT / "images").rglob("*.mp4"))
+        self.assertTrue(videos)
+        for path in videos:
+            data = path.read_bytes()
+            # 'hdlr' の 4 文字のあとに version・flags（4 バイト）と pre_defined（4 バイト）が続き、その次が handler_type
+            handlers = {data[i + 12:i + 16] for i in (m.start() for m in re.finditer(b"hdlr", data))}
+            with self.subTest(str(path.relative_to(ROOT))):
+                self.assertIn(b"vide", handlers)
+                self.assertNotIn(b"soun", handlers)
 
 
 class TestMotion(unittest.TestCase):

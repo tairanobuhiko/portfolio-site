@@ -444,6 +444,8 @@ img { max-width: 100%; }
 .outline { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 56px; align-items: center; }
 .demo video { display: block; width: 100%; height: auto; border: var(--line); border-radius: 14px; box-shadow: 8px 8px 0 var(--accent); background: var(--paper); }
 .demo figcaption { margin-top: 16px; font-size: 13px; font-weight: 700; color: var(--muted); }
+/* 縦長のスマホの動画は、幅いっぱいに広げず上限を付ける */
+.demo--sp { max-width: 320px; margin-inline: auto; }
 .pull { margin: 48px auto; text-align: center; font-size: clamp(18px, 2.6vw, 26px); font-weight: 900; line-height: 1.9; }
 
 .points { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 48px; align-items: start; }

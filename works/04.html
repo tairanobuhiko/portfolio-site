@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <title>おうちでBEAT（Home Rhythm Game）</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@500;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+    <link rel="stylesheet" href="../css/style.css">
+    <!-- JavaScript が動くときだけ、スクロールで現れる動きを有効にする -->
+    <script>document.documentElement.classList.add('js');</script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LES68TYGT9"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-LES68TYGT9');
+    </script>
+  </head>
+  <body>
+    <div class="progress" id="progress"></div>
+
+    <header class="header">
+      <div class="wrap header__inner">
+        <a class="logo" href="../">TAIRA NOBUHIKO</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開く"><span></span><span></span></button>
+        <nav class="nav" id="site-nav">
+          <ul>
+            <li><a href="../#about">About</a></li>
+            <li><a href="../#skills">Skills</a></li>
+            <li><a href="../#works">Works</a></li>
+            <li><a href="../#writing">Writing</a></li>
+            <li><a href="../#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="detail">
+      <!-- 題と画面の画像 -->
+      <section class="detail-hero wrap">
+        <p class="kicker fade">Works 04</p>
+        <h1 class="detail-title fade" style="--d:1">おうちでBEAT</h1>
+        <p class="detail-sub display fade" style="--d:2">Home Rhythm Game</p>
+        <div class="shot shot--pc fade" style="--d:3"><img src="../images/work/04/app-pc.jpg" alt="タイトル、楽曲選択、プレイの画面（スマホ表示）" width="1600" height="846" loading="lazy"></div>
+        <div class="shot shot--sp fade" style="--d:3"><img src="../images/work/04/app-sp.jpg" alt="プレイの画面（スマホ表示）" width="600" height="1298" loading="lazy"></div>
+
+        <dl class="facts" data-reveal>
+          <div>
+            <dt>開発環境</dt>
+            <dd>React Native / Expo / TypeScript / expo-audio / React Navigation / Reanimated / AsyncStorage / Jest / Node.js / ffmpeg / GitHub</dd>
+          </div>
+          <div>
+            <dt>ソースコード</dt>
+            <dd>非公開</dd>
+            <dd>家族で遊ぶ趣味のアプリなので、公開していません</dd>
+          </div>
+          <div>
+            <dt>概要</dt>
+            <dd>開発期間　2025年9月〜</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- アプリケーションの概要 -->
+      <section class="sec wrap">
+        <div class="sec-head" data-reveal><h2 class="display">OUTLINE</h2><span>アプリケーションの概要</span></div>
+        <!-- 概要とプレイ動画。動画は縦長なので、幅に上限のある枠（demo--sp）に入れる。音は入れていない -->
+        <div class="outline">
+          <div class="prose" data-reveal>
+            <p>子どもたちの好きな曲で遊べる、iPhone 向けのリズムゲームです。</p>
+            <p>上から流れてくるノーツが判定ラインに来たときに、4 本のレーンを指で叩きます。叩いた時刻のずれで PERFECT・GREAT・GOOD・MISS が決まり、スコアとコンボが加算されます。</p>
+            <p>曲ごとに、かんたん・ふつう・むずかしいの 3 つの難易度があります。曲を足すときは、音源と譜面のファイルを置くだけで、ゲームの楽曲一覧に出ます。</p>
+          </div>
+          <figure class="demo demo--sp" data-reveal>
+            <video src="../images/work/04/play.mp4" poster="../images/work/04/app-sp.jpg" width="390" height="844" autoplay muted loop playsinline aria-label="タイトルから曲と難易度を選び、流れてくるノーツを叩くまでのプレイ画面"></video>
+            <figcaption>プレイの流れ</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 開発に至った経緯 -->
+      <section class="sec wrap">
+        <div class="sec-head sec-head--jp" data-reveal><h2>開発に至った経緯</h2></div>
+        <div class="prose" data-reveal>
+          <p>子どもたちが「自分の好きな曲でリズムゲームがしたい」と言い出したのがきっかけです。</p>
+        </div>
+        <p class="pull" data-reveal><span class="mark">子どもたちの好きな曲を<br>家で足して遊べるようにしたい。</span></p>
+        <div class="prose" data-reveal>
+          <p>そこで、曲を自由に足せるリズムゲームを、家族で遊ぶ趣味のアプリとして作ることにしました。曲を足すたびに譜面を作る手間がかかるため、譜面づくりを助ける仕組みも一緒に作っています。</p>
+        </div>
+      </section>
+
+      <!-- 主な機能 -->
+      <section class="sec wrap">
+        <div class="sec-head sec-head--jp" data-reveal><h2>主な機能</h2></div>
+        <ul class="features" data-reveal>
+          <li><b>4 レーンのタップ判定</b><p>判定は PERFECT（±25ms）、GREAT（±60ms）、GOOD（±100ms）、MISS の 4 段階。スコアとコンボを画面の上に出します。</p></li>
+          <li><b>楽曲選択とプレビュー</b><p>曲ごとのむずかしさを星 5 段階で表示。難易度の画面では、曲のサビを 15 秒くり返し流します。</p></li>
+          <li><b>3 つの難易度とベストスコア</b><p>かんたん・ふつう・むずかしい。難易度ごとのベストスコアを端末に保存します。</p></li>
+          <li><b>リザルト</b><p>スコア、判定ごとの数、最大コンボを表示。ベストスコアを超えると「NEW RECORD!」と出ます。</p></li>
+          <li><b>キャリブレーションとタップ音</b><p>叩くタイミングのずれを 5ms 刻みで直せます。叩いたときの効果音は、オンとオフを選べます。</p></li>
+          <li><b>譜面づくりの道具</b><p>曲に合わせて叩いた記録から、3 つの難易度の譜面を作ります（開発用）。</p></li>
+        </ul>
+      </section>
+
+      <!-- 開発で工夫したこと -->
+      <section class="sec wrap">
+        <div class="sec-head sec-head--jp" data-reveal><h2>開発で工夫したこと</h2></div>
+        <div class="points">
+          <div class="points__imgs" data-reveal>
+            <img src="../images/work/04/record.jpg" alt="叩いた記録をとる画面。曲に合わせて画面のどこでも叩き、叩いた回数が出る" width="600" height="1298" loading="lazy">
+          </div>
+          <div>
+            <div class="point" data-reveal>
+              <b>〈１〉</b>
+              <p><strong>曲の再生位置に合わせてノーツを動かす</strong><br>ノーツの位置と判定は、時計ではなく曲の再生位置から計算しています。時計で進めると、曲とノーツが少しずつずれていくためです。曲は鳴らす命令から実際に進み始めるまで約 0.2 秒かかるので、曲の前の待ち時間（2.2 秒）が終わる少し前に鳴らし始め、ノーツが上に戻らないようにしました。</p>
+            </div>
+            <div class="point" data-reveal>
+              <b>〈２〉</b>
+              <p><strong>叩いた記録から譜面を作る</strong><br>最初は音源を解析してテンポと最初の拍を推定し、自動で譜面を作っていました。ところが、イントロは合うのに、メロではずれて聞こえることがありました。そこで、曲に合わせて叩いた記録から「ふつう」を作り、「かんたん」と「むずかしい」はそこから自動で作る方法に切り替えました。手のばらつきで 8 分音符が 16 分音符にならないよう、16 分の位置に置くのは、短い間隔で続けて叩いていて、曲にもその音があるときだけにしています。</p>
+            </div>
+            <div class="point" data-reveal>
+              <b>〈３〉</b>
+              <p><strong>ファイルを置くだけで楽曲一覧ができる</strong><br>音源と譜面のファイルを決まったフォルダに置き、コマンドを 1 つ実行すると、ゲームの楽曲一覧のコードが自動で作られます。曲名や難易度を手で書き足す必要はありません。</p>
+            </div>
+            <div class="point" data-reveal>
+              <b>〈４〉</b>
+              <p><strong>キャリブレーションは判定にだけ足す</strong><br>叩くタイミングのずれを直す値は、判定にだけ足し、ノーツを描く位置には足していません。描く位置にも足すと、ノーツが判定ラインに来る時刻まで一緒に動いてしまい、見て叩く人のずれを直せなくなるためです。</p>
+            </div>
+          </div>
+        </div>
+        <p class="back" data-reveal><a class="btn" href="../#works">← WORKS へ戻る</a></p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap"><span>&copy; Taira Nobuhiko.</span><a href="#top">Back to top ↑</a></div>
+    </footer>
+
+    <!-- 読み込めなかったときは、隠していた欄をすべて表示する -->
+    <script src="../js/script.js" onerror="document.documentElement.classList.remove('js')"></script>
+  </body>
+</html>
