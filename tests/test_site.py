@@ -76,7 +76,6 @@ INDEX_TEXT = [
     "住宅リフォーム会社 Plus One 社のコーポレートサイトです。構成の検討からデザイン、実装、公開、更新までを一人で担当しました。",
     "Next.js / TypeScript / MUI / Vercel", "サイトを見る",
     "おうちでBEAT", "React Native と Expo で作ったリズムゲームです。譜面と音源のファイルを置くと、ゲーム内の楽曲リストが自動で作られます。",
-    "Tetris", "React Native と Expo で作ったテトリスです。スワイプやタップで操作します。",
     "React Native / Expo / TypeScript",
     # WRITING
     "WRITING", "Zenn の記事", "新しい記事", "よく読まれた記事",
@@ -107,7 +106,6 @@ INDEX_LINKS = [
     "works/02.html",
     "https://plusone-kk.vercel.app",
     "works/04.html",
-    "https://github.com/tairanobuhiko/Tetris",
     ZENN + "d0585982ba1116",
     ZENN + "331bc656b6d79d",
     ZENN + "ff4f1670c080e4",
@@ -121,11 +119,13 @@ WORKS_ORDER = [
     "works/02.html",
     "https://plusone-kk.vercel.app",
     "works/04.html",
-    "https://github.com/tairanobuhiko/Tetris",
 ]
 
 # おうちでBEAT のリポジトリは非公開にしたので、どのページからもリンクしない
 PRIVATE_REPO = "github.com/tairanobuhiko/outi-de-beat"
+
+# Tetris は実績から外したので、トップページに名前もリンクも出さない
+TETRIS_REPO = "github.com/tairanobuhiko/Tetris"
 
 TEAM_REPO = "https://github.com/tairanobuhiko/minibasket-team-manager"
 
@@ -518,6 +518,13 @@ class TestCopy(unittest.TestCase):
             for a in parse(rel).attrs_of("a"):
                 with self.subTest(page=rel, href=a.get("href", "")):
                     self.assertNotIn(PRIVATE_REPO, a.get("href", ""))
+
+    def test_tetris_removed(self):
+        self.assertNotIn("tetris", page_text(INDEX).lower())
+        self.assertNotIn("テトリス", page_text(INDEX))
+        for a in parse(INDEX).attrs_of("a"):
+            with self.subTest(href=a.get("href", "")):
+                self.assertNotIn(TETRIS_REPO.lower(), a.get("href", "").lower())
 
 
 class TestMeta(unittest.TestCase):

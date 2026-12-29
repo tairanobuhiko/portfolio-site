@@ -84,12 +84,12 @@ https://tairanobuhiko.com/
 2. `<a class="work"` から `</a>` までが実績 1 件です。次の例をコピーして、一覧の最後の `</a>` の下に貼り付けます。
 
    ```html
-   <a class="work" href="https://github.com/tairanobuhiko/Tetris" target="_blank" rel="noopener" data-peek-label="Tetris" data-peek-tone="ink" data-reveal>
-     <span class="work__no">04</span>
+   <a class="work" href="https://github.com/tairanobuhiko/リポジトリ名" target="_blank" rel="noopener" data-peek-label="実績の名前" data-peek-tone="ink" data-reveal>
+     <span class="work__no">05</span>
      <div>
-       <h3>Tetris</h3>
-       <p>React Native と Expo で作ったテトリスです。スワイプやタップで操作します。</p>
-       <p class="stack">React Native / Expo / TypeScript</p>
+       <h3>実績の名前</h3>
+       <p>説明文</p>
+       <p class="stack">使った技術</p>
      </div>
      <span class="work__go">GitHub<i>↗</i></span>
    </a>
